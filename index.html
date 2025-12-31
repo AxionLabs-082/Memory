@@ -1,0 +1,267 @@
+<!DOCTYPE html>    
+<html lang="id">    
+<head>    
+<meta charset="UTF-8">    
+<meta name="viewport" content="width=device-width, initial-scale=1.0">    
+<title>image</title>    
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">    
+
+<style>    
+/* ===== GLOBAL ===== */    
+body {    
+  margin: 0;    
+  background: linear-gradient(160deg, #6B4EFF, #8B6CFF);    
+  font-family: 'Orbitron', sans-serif;    
+  color: #EDEAFF;    
+}    
+
+.container {    
+  padding: 20px;    
+}    
+
+/* ===== ROAD GALLERY (16:9) ===== */    
+.road {    
+  overflow: hidden;    
+  margin-bottom: 24px;    
+}    
+
+.road-track {    
+  display: flex;    
+  gap: 16px;    
+  width: max-content;    
+  animation: moveLeft 30s linear infinite;    
+}    
+
+.road img {    
+  width: 280px;    
+  aspect-ratio: 16 / 9;    
+  object-fit: cover;    
+  border-radius: 14px;    
+  background: #000;    
+}    
+
+@keyframes moveLeft {    
+  from { transform: translateX(0); }    
+  to { transform: translateX(-50%); }    
+}    
+
+/* ===== CAPTION ===== */    
+.gallery-caption {    
+  margin: 28px 16px;    
+  padding: 18px;    
+  text-align: center;    
+  background: linear-gradient(    
+    to right,    
+    rgba(0,0,0,0),    
+    rgba(0,0,0,0.35),    
+    rgba(0,0,0,0)    
+  );    
+
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}    
+
+.gallery-caption.visible {    
+  opacity: 1;
+  transform: translateY(0);
+}    
+
+.gallery-caption h2 {    
+  font-size: 14px;    
+  letter-spacing: 3px;    
+  margin-bottom: 8px;    
+  opacity: 0.9;    
+}    
+
+.gallery-caption p {    
+  font-size: 12px;    
+  line-height: 1.6;    
+  opacity: 0.75;    
+}    
+
+/* ===== PORTRAIT GRID (9:16) ===== */    
+.portrait-grid {    
+  display: grid;    
+  grid-template-columns: repeat(2, 1fr);    
+  gap: 16px;    
+}    
+
+.portrait-grid img {    
+  width: 100%;    
+  aspect-ratio: 9 / 16;    
+  object-fit: cover;    
+  border-radius: 16px;    
+  background: #000;    
+  cursor: pointer;    
+
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}    
+
+.portrait-grid img.visible {    
+  opacity: 1;
+  transform: translateY(0);
+}    
+
+/* ===== CLOSE LINK ===== */    
+.close-wrapper {    
+  margin: 26px 0 40px;    
+  text-align: center;    
+}    
+
+.close-link {    
+  font-family: 'Orbitron', sans-serif;    
+  font-size: 14px;    
+  letter-spacing: 4px;    
+  color: rgba(255,255,255,0.7);    
+  text-decoration: none;    
+  padding: 10px 24px;    
+  border-radius: 999px;    
+
+  background: rgba(255,255,255,0.12);    
+  backdrop-filter: blur(6px);    
+  border: 1px solid rgba(255,255,255,0.25);    
+
+  transition: all 0.25s ease;    
+
+  opacity: 0;
+  transform: translateY(20px);
+}    
+
+.close-link:hover {    
+  color: #EDEAFF;    
+  background: rgba(255,255,255,0.25);    
+  transform: scale(1.05);
+}    
+
+.close-link.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== OVERLAY PREVIEW ===== */    
+#imgOverlay {    
+  position: fixed;    
+  inset: 0;    
+  background: rgba(0,0,0,0.88);    
+  display: none;    
+  align-items: center;    
+  justify-content: center;    
+  z-index: 9999;    
+}    
+
+#imgOverlay img {    
+  width: 90%;    
+  max-width: 380px;    
+  aspect-ratio: 9 / 16;    
+  object-fit: cover;    
+  border-radius: 18px;    
+  box-shadow: 0 0 30px rgba(157,123,255,0.6);    
+  animation: zoomIn 0.25s ease;    
+}    
+
+@keyframes zoomIn {    
+  from {    
+    transform: scale(0.9);    
+    opacity: 0;    
+  }    
+  to {    
+    transform: scale(1);    
+    opacity: 1;    
+  }    
+}    
+</style>    
+</head>    
+
+<body>    
+
+<div class="container">    
+
+  <!-- ROAD 16:9 -->    
+  <div class="road">    
+    <div class="road-track">    
+      <img src="https://raw.githubusercontent.com/AxionLabs-082/my-Labs/main/image/7.jpg">    
+      <img src="https://raw.githubusercontent.com/AxionLabs-082/my-Labs/main/image/8.jpg">    
+      <img src="https://raw.githubusercontent.com/AxionLabs-082/my-Labs/main/image/9.jpg">    
+      <img src="https://raw.githubusercontent.com/AxionLabs-082/my-Labs/main/image/10.jpg">    
+      <img src="https://raw.githubusercontent.com/AxionLabs-082/my-Labs/main/image/11.jpg">    
+    </div>    
+  </div>    
+
+  <!-- CAPTION -->    
+  <div class="gallery-caption" id="caption">    
+    <h2>FRAGMEN MEMORY</h2>    
+    <p>A collection of visual fragments from anime chainsaw man</p>    
+  </div>    
+
+  <!-- GRID 9:16 -->    
+  <div class="portrait-grid" id="portraitGrid">    
+    <img src="https://raw.githubusercontent.com/AxionLabs-082/my-Labs/main/image/1.jpg" onclick="openPreview(this.src)">    
+    <img src="https://raw.githubusercontent.com/AxionLabs-082/my-Labs/main/image/2.jpg" onclick="openPreview(this.src)">    
+    <img src="https://raw.githubusercontent.com/AxionLabs-082/my-Labs/main/image/3.jpg" onclick="openPreview(this.src)">    
+    <img src="https://raw.githubusercontent.com/AxionLabs-082/my-Labs/main/image/4.jpg" onclick="openPreview(this.src)">    
+    <img src="https://raw.githubusercontent.com/AxionLabs-082/my-Labs/main/image/5.jpg" onclick="openPreview(this.src)">    
+    <img src="https://raw.githubusercontent.com/AxionLabs-082/my-Labs/main/image/6.jpg" onclick="openPreview(this.src)">    
+  </div>    
+
+  <!-- CLOSE -->    
+  <div class="close-wrapper">    
+    <a href="https://axionlabs-082.github.io/Home/" class="close-link" id="closeBtn">HOME</a>
+  </div>
+  
+  <audio id="clickSound" src="https://raw.githubusercontent.com/AxionLabs-082/my-Labs/main/audio/klik3.mp3" preload="auto"></audio>
+
+</div>    
+
+<!-- OVERLAY -->    
+<div id="imgOverlay" onclick="closePreview()">    
+  <img id="overlayImg">    
+</div>    
+
+<script>    
+function openPreview(src) {    
+  document.getElementById("overlayImg").src = src;    
+  document.getElementById("imgOverlay").style.display = "flex";    
+}    
+
+function closePreview() {    
+  document.getElementById("imgOverlay").style.display = "none";    
+}    
+
+// Fade-in portrait grid & caption
+window.addEventListener('load', () => {
+  const caption = document.getElementById('caption');
+  const portraitGrid = document.getElementById('portraitGrid').children;
+  const closeBtn = document.getElementById('closeBtn');
+
+  caption.classList.add('visible');
+
+  Array.from(portraitGrid).forEach((img, i) => {
+    setTimeout(() => img.classList.add('visible'), i * 200);
+  });
+
+  setTimeout(() => closeBtn.classList.add('visible'), 200 * portraitGrid.length);
+});
+</script>
+
+<script>
+const closeBtn = document.getElementById("closeBtn");
+const clickSound = document.getElementById("clickSound");
+
+closeBtn.addEventListener("click", function(e) {
+  e.preventDefault(); // tahan pindah halaman dulu
+
+  clickSound.currentTime = 0;
+  clickSound.play();
+
+  setTimeout(() => {
+    window.location.href = this.href;
+  }, 200); // delay dikit biar sound kedengeran
+});
+</script>
+
+</body>    
+</html>
